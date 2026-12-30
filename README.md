@@ -26,6 +26,20 @@ npm start
 
 Parcel serves the frontend at http://localhost:1234. Live restaurant data depends on the separate development proxy and external API availability. See the [infinite scroll and backend guide](FoodOrderingWebsite/Docs/INFINITE_SCROLL_AND_BACKEND_GUIDE.md) for the architecture.
 
+## Run the backend
+
+```bash
+cd foodie-backend
+npm ci
+node server.js
+```
+
+Starts the Express/Puppeteer development proxy at http://localhost:5000 with these endpoints:
+
+- `GET /api/restaurants?lat=<lat>&lng=<lng>` — Fetch initial restaurant listings.
+- `POST /api/restaurants/update` — Fetch additional restaurant batches.
+- `GET /api/menu/:restaurantId?lat=<lat>&lng=<lng>` — Fetch a restaurant's menu.
+
 ## Tests and build
 
 From `FoodOrderingWebsite`:
